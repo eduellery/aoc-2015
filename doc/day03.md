@@ -8,12 +8,12 @@ for direction in directions:
     houses.add(santa)
 ```
 
-For the second part, even though it is still simple, some languages require to keep track of the current index in the loop to mark the houses visited by Santa and houses visited by Robot-Santa.
+For the second part, even though it is still simple, some languages require keeping track of the current index in the loop to mark the houses visited by Santa and the houses visited by Robot-Santa.
 
-If you aare using Python though, it becomes much easier using [slice](https://docs.python.org/3/library/functions.html#slice). There is a great explanation [here](https://stackoverflow.com/questions/509211/understanding-slice-notation).
+If you are using Python though, it becomes much easier with [slice](https://docs.python.org/3/library/functions.html#slice). There is a great explanation [here](https://stackoverflow.com/questions/509211/understanding-slice-notation).
 
-So instead of some boilerplate code to control the iterations, you just have to move Santa every 2 elements and Robot-Santa every 2 elements, starting at 0 and 1 respectively.
- 
+So instead of some boilerplate code to control the iterations, you only have to take every 2nd element for Santa and every 2nd element for Robot-Santa, starting at index 0 and 1 respectively.
+
 ```python
 santa_houses = self.visited_houses(self.directions[0::2])
 robot_houses = self.visited_houses(self.directions[1::2])
