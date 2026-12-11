@@ -1,14 +1,14 @@
 # Regex
 
-Sometimes, as in [2015, day 5](https://adventofcode.com/2015/day/5), we can solely rely on [regular expression](https://en.wikipedia.org/wiki/Regular_expression) to solve the problem.
+Sometimes, as in [2015, day 5](https://adventofcode.com/2015/day/5), we can solely rely on [regular expressions](https://en.wikipedia.org/wiki/Regular_expression) to solve the problem.
 
 I've been using regex sometimes to group elements from the input strings, but in this one it represents the core part of the solving algorithm.
 
-To solve the first part, we need to find strings that contains:
+To solve the first part, we need to find strings that contain:
 
 * at least three vowels;
 * at least one letter that appears twice in a row;
-* does **not** contain the strings `ab`, `cd`, `pq`, or `xy`.
+* **none** of the strings `ab`, `cd`, `pq`, or `xy`.
 
 This easily translates to:
 
@@ -19,14 +19,14 @@ if len(findall(r"[aeiou]", line)) >= 3 \
     nice += 1
 ```
 
-The function [re.findall](https://docs.python.org/3/library/re.html#re.findall) counts the vowels and [re.search](https://docs.python.org/3/library/re.html#re.search) simply finds if the patterns are present (for letters that repets once) or not (for the forbidden pairs).
+The function [re.findall](https://docs.python.org/3/library/re.html#re.findall) returns all the vowels, so `len` counts them, and [re.search](https://docs.python.org/3/library/re.html#re.search) returns a match if the pattern is present and `None` if not. This tells us whether the pattern is present (for the letter that repeats) or not (for the forbidden pairs).
 
 For the second part, the rules are:
 
 * contains a pair of any two letters that appears at least twice in the string without overlapping;
 * contains at least one letter which repeats with exactly one letter between them.
 
-It is a bit more tricky, but not much:
+It is a bit trickier, but not by much:
 
 ```python
 if search(r'([a-z]{2}).*\1', line) \
@@ -34,6 +34,6 @@ if search(r'([a-z]{2}).*\1', line) \
     nice += 1
 ```
 
-First condition finds any group with length 2 that repeats itself with with something between them (no overlapping!). Second condition finds any letter that repeats itself with exactly one character between them.
+The first condition finds any group of two letters that repeats itself later in the string, with zero or more characters between the two occurrences (no overlapping!). The second condition finds any letter that repeats itself with exactly one character between them.
 
-So there it is, the first problem easily solved by regular expression.
+So there it is, the first problem easily solved by regular expressions.
