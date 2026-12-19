@@ -21,6 +21,8 @@ Language of choice: [Python 3](https://www.python.org/)
 
 I actually started Advent of Code in 2017 using Java. I decided to do the previous 2 years (2015, 2016) in Python to practice a bit and because it is the go-to language used by most of the competitive programmers that I follow. Don't get me wrong here, I'm _super slow_, but it does not prevent me from enjoying these incredibly fast programmers and watch them solve things. I'm here for the fun of it, not to win any contest. :smile:
 
+Next year will be hosted [here](https://github.com/eduellery/aoc-2016).
+
 ## Problems, Solutions and Blog Posts
 
 | Problem | Solution | Blog Post |
